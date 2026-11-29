@@ -54,13 +54,13 @@
 --   },
 -- })
 
--- WoW freezes its image while audio keeps playing when direct scanout and tearing are both enabled.
--- Disable tearing to keep direct scanout enabled; this combination worked in testing on this desktop.
+-- Keep tearing disabled for a tear-free image.
+-- Disable direct scanout: WoW showed image freezes and delayed/stale cursor shapes on this desktop.
 hl.config({
   general = {
     allow_tearing = false,
   },
   render = {
-    direct_scanout = 1,
+    direct_scanout = 0,
   },
 })
