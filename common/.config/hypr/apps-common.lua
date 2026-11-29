@@ -54,3 +54,6 @@ o.window("^FreeTube$", {
   tag = "-default-opacity",
   opacity = "1 1",
 })
+
+-- Folio's Space preview has its own header.
+hl.window_rule({ match = { class = "^folio-preview$" }, ["hyprbars:no_bar"] = true })
