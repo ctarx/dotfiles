@@ -36,7 +36,7 @@
 -- Variable refresh rate (0 = off, 1 = always, 2 = fullscreen only, 3 = fullscreen games/video).
 -- hl.config({ misc = { vrr = 2 } })
 
-local omarchy_monitor_scale = 1.25
+local omarchy_monitor_scale = 1
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = omarchy_monitor_scale })
 
 local omarchy_gdk_scale = 1
