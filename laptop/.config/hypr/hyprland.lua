@@ -9,6 +9,9 @@ dofile((os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/default/hypr/boo
 -- Or disable only bindings for Omarchy's preinstalled apps/web apps while
 -- keeping core window-manager bindings:
 -- omarchy_preinstalled_bindings = false
+--
+-- Disable Omarchy's default touchpad gestures. Add your own in hypr/input.lua.
+-- omarchy_default_gestures = false
 
 -- Load Omarchy defaults.
 require("default.hypr.omarchy")
@@ -28,10 +31,3 @@ require("default.hypr.toggles")
 
 -- Add any other personal Hyprland configuration below.
 -- o.window("qemu", { workspace = "5" })
-
--- Workspace placement by monitor
--- hl.workspace_rule({ workspace = "1", monitor = "DP-1" })
--- hl.workspace_rule({ workspace = "2", monitor = "DP-1" })
--- hl.workspace_rule({ workspace = "3", monitor = "DP-1" })
--- hl.workspace_rule({ workspace = "4", monitor = "DP-1" })
--- hl.workspace_rule({ workspace = "5", monitor = "DP-2" })

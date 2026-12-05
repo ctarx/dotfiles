@@ -6,9 +6,12 @@ Dotfiles for two Omarchy machines:
 - `desktop` contains the desktop Hyprland Lua configuration and backup scripts.
 - `laptop` contains the laptop Hyprland Lua configuration.
 
-Each machine profile also contains its own `omarchy/shell.json`. Both profiles omit the Elsewhen world clock widget. The laptop profile keeps an explicit Super+Q close-window binding because stable defaults to Super+W.
+Each machine profile contains its own `omarchy/shell.json`. Both profiles omit
+the Elsewhen world clock widget and disable the dock. The laptop uses the
+Omarchy 4.6 bar layout format.
 
-The profiles also provide separate imv configurations: desktop opens images in Omasnap, while laptop uses Tensaku. Tmux configuration is shared in `common`.
+Both profiles open images from imv in Omasnap. Tmux configuration is shared in
+`common`.
 
 ## Screenshot
 
