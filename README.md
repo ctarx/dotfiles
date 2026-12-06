@@ -6,7 +6,8 @@ Dotfiles for two Omarchy machines:
 - `desktop` contains the desktop Hyprland Lua configuration and backup scripts.
 - `laptop` contains the laptop Hyprland Lua configuration.
 
-Each machine profile contains its own `omarchy/shell.json`. Both profiles omit
+Each machine profile contains its own `omarchy/shell.json` and `omarchy/shell.toml`.
+The shell base font size is 12 on desktop and 13 on laptop. Both profiles omit
 the Elsewhen world clock widget and disable the dock. The laptop uses the
 Omarchy 4.6 bar layout format.
 
