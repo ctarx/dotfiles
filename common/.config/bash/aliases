@@ -24,30 +24,17 @@ weather() {
 }
 
 clr() {
-  local state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/omarchy"
-  local history_file="$state_dir/clipboard-history.json"
-  local image_dir="$state_dir/clipboard-images"
-  local tmp_file
+  local result
 
-  # Clear the current Wayland clipboard before removing its history.
-  wl-copy --clear 2>/dev/null || true
-
-  # Replace the history atomically so Quickshell never reads a partial file.
-  if [[ -f "$history_file" ]]; then
-    tmp_file=$(command mktemp "${history_file}.tmp.XXXXXX") || return 1
-
-    if ! printf '[]\n' >"$tmp_file" ||
-      ! command mv -f -- "$tmp_file" "$history_file"; then
-      command rm -f -- "$tmp_file"
-      return 1
-    fi
+  # Let the running manager clear its in-memory history and saved images.
+  result=$(omarchy-shell shell call omarchy.clipboard confirmClearHistory '') || return 1
+  if [[ "$result" != "ok" ]]; then
+    printf 'Could not clear Omarchy clipboard history: %s\n' "$result" >&2
+    return 1
   fi
 
-  # Remove images saved by Omarchy's clipboard history.
-  if [[ -d "$image_dir" ]]; then
-    command rm -f -- "$image_dir"/*
-  fi
-
+  # Clear after history so Omarchy cannot restore the last copied entry.
+  wl-copy --clear || return 1
   command clear
 }
 

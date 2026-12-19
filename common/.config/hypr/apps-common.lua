@@ -28,8 +28,8 @@ o.window({ class = "^steam$", title = "^Steam$" }, {
   size = { 1100, 700 },
 })
 
--- Steam's main window already has its own titlebar.
-hl.window_rule({ match = { class = "^steam$", title = "^Steam$" }, ["hyprbars:no_bar"] = true })
+-- Steam's main and Special Offers windows already have their own titlebars.
+hl.window_rule({ match = { class = "^steam$", title = "^(Steam|Special Offers)$" }, ["hyprbars:no_bar"] = true })
 
 -- Battle.net launched through Steam. Steam gives non-Steam shortcuts a
 -- different steam_app id on each machine, so match any id by the title.
