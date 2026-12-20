@@ -43,6 +43,14 @@ o.window({ class = "^steam_app_.*$", title = "^Battle\\.net.*$" }, {
 -- Battle.net draws its own titlebar, like Omarchy's self-framed apps.
 hl.window_rule({ match = { class = "^steam_app_.*$", title = "^Battle\\.net.*$" }, ["hyprbars:no_bar"] = true })
 
+-- The Outlands launcher draws its own frame; an extra bar offsets its contents.
+-- Match the title because non-Steam shortcut ids differ between machines.
+hl.window_rule({
+  match = { class = "^steam_app_.*$", title = "^Ultima Online$" },
+  ["hyprbars:no_bar"] = true,
+  no_anim = true,
+})
+
 -- Give the Mudlet editor a larger floating window.
 o.window({ class = "^Mudlet$", title = "^Arkadia - Editor$" }, {
   float = true,

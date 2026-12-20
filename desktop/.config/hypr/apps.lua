@@ -22,9 +22,14 @@ o.window({ class = "^steam_app_2586847247$", title = "^$" }, {
 	workspace = "4",
 })
 o.window({ tag = "game" }, { opacity = "1 1", fullscreen = true, workspace = "4" })
-o.window({ class = "^steam_app_3553891653$", initial_title = "^(Ultima Online|Razor Outlands Edition|ClassicUO.*)$" }, {
+o.window({ class = "^steam_app_3553891653$", initial_title = "^(Razor Outlands Edition|ClassicUO.*)$" }, {
 	float = true,
 	center = true,
+	fullscreen = false,
+})
+-- Let Wine position its self-framed launcher without compositor centering.
+o.window({ class = "^steam_app_3553891653$", initial_title = "^Ultima Online$" }, {
+	float = true,
 	fullscreen = false,
 })
 -- The launcher ("Ultima Online") has a fixed size; forcing one stretches it
